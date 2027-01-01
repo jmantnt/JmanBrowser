@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/chrome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Tab strip -->
+            <LinearLayout
+                android:id="@+id/tabStripRow"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@color/bar_top"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <HorizontalScrollView
+                    android:id="@+id/tabScroll"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fillViewport="false"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/tabStrip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <TextView
+                    android:id="@+id/btnNewTab"
+                    style="@style/ToolButton"
+                    android:layout_width="56dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="新建标签页"
+                    android:text="＋"
+                    android:textSize="26sp" />
+            </LinearLayout>
+
+            <!-- Navigation bar -->
+            <LinearLayout
+                android:id="@+id/navBar"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:background="@color/bar"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <TextView android:id="@+id/btnBack" style="@style/ToolButton" android:contentDescription="后退" android:text="←" />
+                <TextView android:id="@+id/btnForward" style="@style/ToolButton" android:contentDescription="前进" android:text="→" />
+                <TextView android:id="@+id/btnReload" style="@style/ToolButton" android:contentDescription="刷新" android:text="↻" />
+                <TextView android:id="@+id/btnHome" style="@style/ToolButton" android:contentDescription="主页" android:text="⌂" />
+
+                <EditText
+                    android:id="@+id/addressBar"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_field"
+                    android:ellipsize="end"
+                    android:hint="输入网址或搜索内容"
+                    android:imeOptions="actionGo|flagNoExtractUi"
+                    android:inputType="textUri"
+                    android:maxLines="1"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:textColor="@color/text"
+                    android:textColorHint="@color/text_dim"
+                    android:textSize="18sp" />
+
+                <TextView android:id="@+id/btnBookmark" style="@style/ToolButton" android:contentDescription="添加或移除书签" android:text="☆" />
+                <TextView android:id="@+id/btnBookmarks" style="@style/ToolButton" android:contentDescription="书签列表" android:text="★" android:textColor="@color/accent_orange" />
+                <TextView
+                    android:id="@+id/btnShield"
+                    style="@style/ToolButton"
+                    android:layout_width="76dp"
+                    android:background="@drawable/bg_shield_off"
+                    android:contentDescription="uBlock Origin 状态"
+                    android:text="uBO"
+                    android:textColor="@color/shield_off"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/btnTranslate"
+                    style="@style/ToolButton"
+                    android:contentDescription="沉浸式翻译"
+                    android:text="译"
+                    android:textSize="20sp" />
+                <TextView
+                    android:id="@+id/btnDownloads"
+                    style="@style/ToolButton"
+                    android:layout_width="92dp"
+                    android:contentDescription="下载"
+                    android:text="⬇ 下载"
+                    android:textSize="17sp" />
+                <TextView android:id="@+id/btnDesktop" style="@style/ToolButton" android:layout_width="64dp" android:contentDescription="桌面版/移动版切换" android:text="🖥" android:textSize="18sp" />
+                <TextView android:id="@+id/btnMenu" style="@style/ToolButton" android:contentDescription="菜单" android:text="⚙" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:max="100"
+                android:progressDrawable="@drawable/progress"
+                android:visibility="invisible" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/webContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/bg" />
+    </LinearLayout>
+
+    <top.jman.jmbrowser.VideoGestureHudView
+        android:id="@+id/videoGestureHud"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/btnVideoFullscreen"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_float"
+        android:gravity="center"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:text="⛶ 全屏"
+        android:textColor="@color/text"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/btnExitFullscreen"
+        android:layout_width="wrap_content"
+        android:layout_height="52dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_float"
+        android:gravity="center"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:text="✕ 退出全屏"
+        android:textColor="@color/text"
+        android:textSize="18sp"
+        android:visibility="gone" />
+</FrameLayout>

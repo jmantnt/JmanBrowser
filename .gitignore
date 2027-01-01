@@ -1,0 +1,40 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+**/build/
+
+# Local SDK path (never commit)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+captures/
+
+# Signing material and secrets (never commit)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+signing/
+.env
+.env.*
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+*.log
+
+# Downloads cache
+_dl/
+
+# OS
+.DS_Store
+._*

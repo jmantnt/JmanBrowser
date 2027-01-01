@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jman浏览器 主页</title>
+<style>
+  :root { color-scheme: dark; }
+  html,body { margin:0; height:100%; background:#0b1020; color:#e8eeff; font-family: system-ui, -apple-system, "Noto Sans CJK SC", sans-serif; }
+  body { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  h1 { font-size:56px; margin:0 0 6px; letter-spacing:1px; }
+  h1 span { color:#ff8c28; }
+  p.sub { color:#9aa8cc; margin:0 0 40px; font-size:20px; }
+  .grid { display:grid; grid-template-columns: repeat(4, 200px); gap:24px; }
+  a.tile { display:flex; flex-direction:column; align-items:center; justify-content:center; height:130px; border-radius:22px;
+           background:#17203a; border:2px solid #2c3a60; color:#e8eeff; text-decoration:none; font-size:24px; }
+  a.tile:hover, a.tile:focus, a.tile:active { background:#2a3c6b; border-color:#5ab0ff; }
+  a.tile b { font-size:40px; margin-bottom:8px; }
+  .foot { margin-top:44px; color:#6b7590; font-size:16px; }
+</style>
+</head>
+<body>
+  <h1>JM<span>Browser</span></h1>
+  <p class="sub">Firefox (Gecko) 内核 · 已内置 uBlock Origin 去广告</p>
+  <div class="grid">
+    <a class="tile" href="https://www.youtube.com/"><b>▶</b>YouTube</a>
+    <a class="tile" href="https://www.google.com/"><b>G</b>Google</a>
+    <a class="tile" href="https://www.bilibili.com/"><b>📺</b>哔哩哔哩</a>
+    <a class="tile" href="https://github.com/"><b>⌥</b>GitHub</a>
+    <a class="tile" href="https://www.bing.com/"><b>🔎</b>Bing</a>
+    <a class="tile" href="https://duckduckgo.com/"><b>🦆</b>DuckDuckGo</a>
+    <a class="tile" href="https://zh.wikipedia.org/"><b>W</b>维基百科</a>
+    <a class="tile" href="https://addons.mozilla.org/zh-CN/android/"><b>🧩</b>Firefox 附加组件</a>
+  </div>
+  <div class="foot">Jman浏览器 1.2.3 · 为 PICO 空间窗口优化</div>
+  <div style="position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#7f92bd;font-size:13px;pointer-events:none;">
+    视频手势：捏合左右滑动快进/后退 · 捏合上下滑动调音量 · 双击视频捏合/悬浮按钮切换全屏
+  </div>
+</body>
+</html>

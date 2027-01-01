@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF0B1020</color>
+    <color name="bg_deep">#FF070B16</color>
+    <color name="bar">#FF121A2E</color>
+    <color name="bar_top">#FF0E1526</color>
+    <color name="field">#FF1B2540</color>
+    <color name="field_focus">#FF22305A</color>
+    <color name="btn">#FF1A2440</color>
+    <color name="btn_pressed">#FF2E4378</color>
+    <color name="btn_focus">#FF26365E</color>
+    <color name="tab">#FF17203A</color>
+    <color name="tab_active">#FF2A3C6B</color>
+    <color name="text">#FFE8EEFF</color>
+    <color name="text_dim">#FF9AA8CC</color>
+    <color name="accent">#FF5AB0FF</color>
+    <color name="accent_orange">#FFFF8C28</color>
+    <color name="shield_on">#FF2ECC71</color>
+    <color name="shield_off">#FF6B7590</color>
+    <color name="danger">#FFFF6B6B</color>
+    <color name="stroke">#FF2C3A60</color>
+</resources>
