@@ -96,12 +96,12 @@ class ScrubSeekHudTest {
     }
 
     @Test
-    fun versionsAreBumpedForV123() {
+    fun versionsAreBumpedForV124() {
         val manifest = projectFile("src/main/assets/extensions/video-gestures/manifest.json").readText()
         assertTrue(manifest.contains("\"version\": \"1.2.4\""))
         val gradle = listOf(File("build.gradle.kts"), File("app/build.gradle.kts")).first { it.isFile }.readText()
-        assertTrue(gradle.contains("versionName = \"1.2.3\""))
-        assertTrue(gradle.contains("versionCode = 9"))
+        assertTrue(gradle.contains("versionName = \"1.2.4\""))
+        assertTrue(gradle.contains("versionCode = 10"))
     }
 
     @Test

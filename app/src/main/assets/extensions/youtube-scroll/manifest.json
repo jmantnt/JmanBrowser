@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
-  "name": "JMBrowser YouTube 菜单滚动",
+  "name": "JMBrowser 播放器菜单滚动",
   "version": "1.0.0",
-  "description": "允许在 PICO 上拖动 YouTube 播放器菜单。",
+  "description": "允许在 PICO 上拖动网页播放器菜单。",
   "browser_specific_settings": {
     "gecko": {
       "id": "youtube-scroll@jmbrowser.example"

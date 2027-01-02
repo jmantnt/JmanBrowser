@@ -7,7 +7,7 @@
 ## 1. 关键约束与红线（给后续 AI 的注意事项）
 1. **严禁修改 `applicationId`**：必须保持 `top.jman.jmbrowser`，否则覆盖安装会导致用户的 GeckoView Profile、uBlock Origin 规则、沉浸式翻译配置、网站登录态与书签全部丢失。
 2. **严禁提交签名密钥**：签名密钥文件、`keystore.properties`、`signing/`、`local.properties` 绝不能加入导出包或公开仓库。
-3. **不要破坏正常网页交互**：视频手势拦截器只能在坐标落入活跃 `<video>` 区域（且避开底部 `62px` 控制栏及 YouTube/Bilibili 弹出设置菜单）并超过 `20dp` 拖动死区后才接管事件；视频外区域及视频内短按点击必须 100% 透传给 GeckoView。
+3. **不要破坏正常网页交互**：视频手势拦截器只能在坐标落入活跃 `<video>` 区域（且避开底部 `62px` 控制栏及网页视频/Bilibili 弹出设置菜单）并超过 `20dp` 拖动死区后才接管事件；视频外区域及视频内短按点击必须 100% 透传给 GeckoView。
 4. **保持内置扩展资产不压缩**：`app/build.gradle.kts` 中的 `noCompress += listOf("ja", "wasm", "xpi")` 不可删除，否则 uBlock Origin / 沉浸式翻译可能加载失败。
 
 ---
@@ -33,7 +33,7 @@ app/src/main/
 │   └── extensions/
 │       ├── ublock0/                     # 内置 uBlock Origin
 │       ├── immersive-translate/         # 内置 沉浸式翻译
-│       ├── youtube-scroll/              # 修复 YouTube 字幕/设置弹出菜单在 PICO 下的滚动
+│       ├── youtube-scroll/              # 修复网页视频字幕/设置弹出菜单在 PICO 下的滚动
 │       └── video-gestures/              # v1.1.0 新增：HTML5 <video> 状态上报与控制桥接
 └── res/
     ├── layout/activity_main.xml         # 顶部栏 + webContainer + VideoGestureHudView + 悬浮全屏按钮
@@ -68,11 +68,11 @@ app/src/main/
 
 ### 4.1 双向通信协议 (`video-gestures@jmbrowser.example`)
 - `content.js` 通过 `browser.runtime.connectNative("jmanVideoGestures")` 与 `MainActivity` 中当前 `GeckoSession` 的 `WebExtension.MessageDelegate` 建立长连接端口。
-- **JS → Kotlin (`videoState`)**：每 400ms 及在 `resize / scroll / play / pause / fullscreenchange` 时，选取视口内主 `<video>`（排除悬停预览，优先主播放器容器和可见面积，详见第 7 节），排除底部 `62px` 控制栏及打开的 YouTube/Bilibili 设置弹窗，上报归一化坐标 `[left, top, right, bottom]`、`currentTimeSec`、`durationSec`、`isFullscreen`、`muted`。
+- **JS → Kotlin (`videoState`)**：每 400ms 及在 `resize / scroll / play / pause / fullscreenchange` 时，选取视口内主 `<video>`（排除悬停预览，优先主播放器容器和可见面积，详见第 7 节），排除底部 `62px` 控制栏及打开的网页视频/Bilibili 设置弹窗，上报归一化坐标 `[left, top, right, bottom]`、`currentTimeSec`、`durationSec`、`isFullscreen`、`muted`。
 - **Kotlin → JS (`cmd`)**：
   - `{ cmd: "seekTo", targetSec }`：松手提交目标时间点；
   - `{ cmd: "unmute" }`：上滑增大音量时自动解除网页视频静音；
-  - `{ cmd: "toggleFullscreen" }`：优先触发 YouTube (`.ytp-fullscreen-button`) / Bilibili (`.bpx-player-ctrl-full`) / Emby (`.btnFullscreen`) 原生全屏按钮以保留站点控制条与弹幕，失败时回退至标准 `requestFullscreen()` / `document.exitFullscreen()`，并联动 GeckoView `ContentDelegate.onFullScreen` 与 `WindowInsetsControllerCompat` 隐藏系统栏。
+  - `{ cmd: "toggleFullscreen" }`：优先触发网页视频 (`.ytp-fullscreen-button`) / Bilibili (`.bpx-player-ctrl-full`) / Emby (`.btnFullscreen`) 原生全屏按钮以保留站点控制条与弹幕，失败时回退至标准 `requestFullscreen()` / `document.exitFullscreen()`，并联动 GeckoView `ContentDelegate.onFullScreen` 与 `WindowInsetsControllerCompat` 隐藏系统栏。
 
 ### 4.2 轴向锁定与数值手感 (`VideoGestureStateMachine`)
 - **死区**：`20dp`；死区内松手视为普通点击（`PassThroughTap`），原样透传给网页；
@@ -120,15 +120,15 @@ PICO 实机 logcat 显示 `JMBrowserInput` 收到了每一次捏合滑动的 `DO
 ## 7. v1.1.2：主视频锁定与双击全屏
 
 ### 7.1 主视频选择
-- v1.1.1 的 `pickPrimaryVideo()` 给任何正在播放的视频加 `1e9` 分，因此暂停或缓冲中的主视频会被 YouTube 侧边栏里正在播放的静音悬停预览抢走焦点。
-- 现在先排除 `.ytp-inline-preview-ui`、`ytd-video-preview`、`#video-preview`、`#inline-preview-player`、YouTube 缩略图及 Bilibili 视频卡片中的预览视频。观看页上如果只剩预览视频，不把预览作为手势目标。
+- v1.1.1 的 `pickPrimaryVideo()` 给任何正在播放的视频加 `1e9` 分，因此暂停或缓冲中的主视频会被网页视频侧边栏里正在播放的静音悬停预览抢走焦点。
+- 现在先排除 `.ytp-inline-preview-ui`、`ytd-video-preview`、`#video-preview`、`#inline-preview-player`、网页视频缩略图及 Bilibili 视频卡片中的预览视频。观看页上如果只剩预览视频，不把预览作为手势目标。
 - 其余视频按可见面积占视口的比例计分（最高 1000），位于 `#movie_player`、`ytd-player`、`ytm-player`、`.bpx-player-video-wrap` 等主播放器中的视频获得大幅加分；时长超过 30 秒、未静音、正在播放和上一次选中的视频只获得较小加分。比其他视频明显更小的静音视频会被降分。网页本身处于全屏时，选择全屏元素内的视频。
 
 ### 7.2 双击捏合全屏
 - `doublePinchMaxIntervalMs = 580L`：两次松手间隔上限，原为 340ms。
 - `doublePinchMaxDistanceDp = 72f`：两次位置距离上限，原为 28dp，用于容纳 PICO 眼动造成的位置偏差。
 - 第一次短按会透传给网页，保留 GeckoView 所需的短暂用户激活；第二次短按被消费，`MainActivity` 通过原生端口发送 `toggleFullscreen`，并带上 `fullscreen: true/false`。
-- `content.js` 进入全屏时：YouTube 直接对当前主播放器容器（`#movie_player` / `.html5-video-player`）调用 `requestFullscreen()`，保留 YouTube 控制条。实测通过原生消息触发时，模拟点击 YouTube `.ytp-fullscreen-button` 不会进入全屏。其他网站优先点击播放器自己的全屏按钮（如 Bilibili `.bpx-player-ctrl-full`），最多等待 1.2 秒，仍未进入则对播放器容器或 `<video>` 调用 `requestFullscreen()`。
+- `content.js` 进入全屏时：网页视频直接对当前主播放器容器（`#movie_player` / `.html5-video-player`）调用 `requestFullscreen()`，保留网页视频控制条。实测通过原生消息触发时，模拟点击网页视频 `.ytp-fullscreen-button` 不会进入全屏。其他网站优先点击播放器自己的全屏按钮（如 Bilibili `.bpx-player-ctrl-full`），最多等待 1.2 秒，仍未进入则对播放器容器或 `<video>` 调用 `requestFullscreen()`。
 - 退出全屏使用 `GeckoSession.exitFullScreen()` 和明确的 `fullscreen: false`，内容脚本只执行退出。全屏结果通过 `fullscreenResult` 写入 `JMBrowserVideo` 日志。
 - 内置 `video-gestures` 扩展与 `MainActivity.VG_VERSION` 当前均为 `1.1.2`。
 
@@ -143,7 +143,7 @@ PICO 实机 logcat 显示 `JMBrowserInput` 收到了每一次捏合滑动的 `DO
   - 其他情况照常 `ensureBuiltIn`（`USE_BUILT_IN`）。
 - 普通扩展安装在 profile 位置，优先级高于内置位置，因此同 ID 的普通扩展会覆盖内置版本；卸载普通扩展后内置版本会重新可见。
 - GeckoView 安装扩展时会请求安装确认；`ExtensionUpdateManager` 设置了 `PromptDelegate`，只允许由扩展管理发起的安装。
-- 在线更新、本地导入、恢复内置版本、启用/停用后，通过 `onExtensionChanged` 回调让 `MainActivity.rebindExtension()` 重新绑定 uBO、沉浸式翻译、YouTube 滚动与视频手势使用的扩展实例。
+- 在线更新、本地导入、恢复内置版本、启用/停用后，通过 `onExtensionChanged` 回调让 `MainActivity.rebindExtension()` 重新绑定 uBO、沉浸式翻译、网页视频滚动与视频手势使用的扩展实例。
 - 用户在扩展管理中停用 uBO 或沉浸式翻译时会记录选择，启动时不会被自动重新启用。
 - 纯逻辑类（版本比较、AMO 解析、HTTPS 重定向策略、XPI 校验、状态存储与启动决策）不依赖 Android API，可直接在 JVM 单元测试中运行。
 

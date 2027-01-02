@@ -115,7 +115,7 @@ class MainActivity : ComponentActivity() {
     private var picoCompat = true
     private var defaultDesktop = true
     private var zoomPercent = 100
-    private var searchEngine = "google"
+    private var searchEngine = "baidu"
     private var fullscreen = false
 
     private val bookmarks = mutableListOf<Bookmark>()
@@ -189,7 +189,7 @@ class MainActivity : ComponentActivity() {
         picoHandBridge.probe()
         defaultDesktop = prefs.getBoolean("desktop", true)
         zoomPercent = prefs.getInt("zoom", 100)
-        searchEngine = prefs.getString("search", "google") ?: "google"
+        searchEngine = normalizeSearchEngine(prefs.getString("search", "baidu"))
         loadBookmarks()
 
         setupRuntime()
@@ -469,10 +469,9 @@ class MainActivity : ComponentActivity() {
         if (looksLikeUrl) return "https://$s"
         val q = URLEncoder.encode(s, "UTF-8")
         return when (searchEngine) {
-            "duckduckgo" -> "https://duckduckgo.com/?q=$q"
-            "bing" -> "https://www.bing.com/search?q=$q"
-            "baidu" -> "https://www.baidu.com/s?wd=$q"
-            else -> "https://www.google.com/search?q=$q"
+            "sogou" -> "https://www.sogou.com/web?query=$q"
+            "so360" -> "https://www.so.com/s?q=$q"
+            else -> "https://www.baidu.com/s?wd=$q"
         }
     }
 
@@ -1063,10 +1062,10 @@ class MainActivity : ComponentActivity() {
         bookmarks.clear()
         val f = bookmarksFile()
         if (!f.exists()) {
-            bookmarks += Bookmark("YouTube", "https://www.youtube.com/")
-            bookmarks += Bookmark("Google", "https://www.google.com/")
-            bookmarks += Bookmark("GitHub", "https://github.com/")
             bookmarks += Bookmark("哔哩哔哩", "https://www.bilibili.com/")
+            bookmarks += Bookmark("腾讯视频", "https://v.qq.com/")
+            bookmarks += Bookmark("爱奇艺", "https://www.iqiyi.com/")
+            bookmarks += Bookmark("优酷", "https://www.youku.com/")
             saveBookmarks()
             return
         }
@@ -1076,9 +1075,31 @@ class MainActivity : ComponentActivity() {
                 val o = arr.getJSONObject(i)
                 bookmarks += Bookmark(o.optString("title"), o.optString("url"))
             }
+            migrateLegacyDefaultBookmarks()
         } catch (e: Exception) {
             Log.w(TAG, "load bookmarks failed", e)
         }
+    }
+
+    /** 旧版本预置的默认书签若仍保留，替换为国内网站书签；用户自行添加的书签不受影响。 */
+    private fun migrateLegacyDefaultBookmarks() {
+        if (prefs.getBoolean("bookmarksDomesticMigrated", false)) return
+        val legacy = mapOf(
+            "https://www.youtube.com/" to Bookmark("腾讯视频", "https://v.qq.com/"),
+            "https://www.google.com/" to Bookmark("爱奇艺", "https://www.iqiyi.com/"),
+            "https://github.com/" to Bookmark("优酷", "https://www.youku.com/"),
+        )
+        var changed = false
+        for (i in bookmarks.indices) {
+            val replacement = legacy[bookmarks[i].url] ?: continue
+            bookmarks[i] = if (bookmarks.any { it.url == replacement.url }) Bookmark("", "") else replacement
+            changed = true
+        }
+        if (changed) {
+            bookmarks.removeAll { it.url.isEmpty() }
+            saveBookmarks()
+        }
+        prefs.edit().putBoolean("bookmarksDomesticMigrated", true).apply()
     }
 
     private fun saveBookmarks() {
@@ -1312,16 +1333,21 @@ class MainActivity : ComponentActivity() {
             .show()
     }
 
+    /** 仅保留国内搜索引擎；旧版本保存的其他搜索引擎设置统一回到默认的百度。 */
+    private fun normalizeSearchEngine(saved: String?): String = when (saved) {
+        "sogou", "so360" -> saved
+        else -> "baidu"
+    }
+
     private fun searchEngineName() = when (searchEngine) {
-        "duckduckgo" -> "DuckDuckGo"
-        "bing" -> "Bing"
-        "baidu" -> "百度"
-        else -> "Google"
+        "sogou" -> "搜狗"
+        "so360" -> "360搜索"
+        else -> "百度"
     }
 
     private fun chooseSearchEngine() {
-        val keys = arrayOf("google", "duckduckgo", "bing", "baidu")
-        val names = arrayOf("Google", "DuckDuckGo", "Bing", "百度")
+        val keys = arrayOf("baidu", "sogou", "so360")
+        val names = arrayOf("百度", "搜狗", "360搜索")
         AlertDialog.Builder(this)
             .setTitle("搜索引擎")
             .setSingleChoiceItems(names, keys.indexOf(searchEngine).coerceAtLeast(0)) { d, which ->
@@ -1336,7 +1362,7 @@ class MainActivity : ComponentActivity() {
         val ext = ubo
         val version = ext?.metaData?.version ?: "-"
         val msg = "状态：" + (if (uboActive()) "已启用 ✓" else uboStatus) + "\n版本：$version\n扩展 ID：$UBO_ID\n\n" +
-            "uBlock Origin 会自动拦截网页广告和 YouTube 广告。"
+            "uBlock Origin 会自动拦截网页广告和视频广告。"
         val b = AlertDialog.Builder(this)
             .setTitle("🛡 uBlock Origin")
             .setMessage(msg)

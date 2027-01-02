@@ -15,24 +15,25 @@
   a.tile { display:flex; flex-direction:column; align-items:center; justify-content:center; height:130px; border-radius:22px;
            background:#17203a; border:2px solid #2c3a60; color:#e8eeff; text-decoration:none; font-size:24px; }
   a.tile:hover, a.tile:focus, a.tile:active { background:#2a3c6b; border-color:#5ab0ff; }
-  a.tile b { font-size:40px; margin-bottom:8px; }
+  a.tile b { display:flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:16px;
+             font-size:30px; font-weight:700; margin-bottom:10px; color:#fff; }
   .foot { margin-top:44px; color:#6b7590; font-size:16px; }
 </style>
 </head>
 <body>
   <h1>JM<span>Browser</span></h1>
-  <p class="sub">Firefox (Gecko) 内核 · 已内置 uBlock Origin 去广告</p>
+  <p class="sub">Gecko 内核 · 已内置 uBlock Origin 去广告</p>
   <div class="grid">
-    <a class="tile" href="https://www.youtube.com/"><b>▶</b>YouTube</a>
-    <a class="tile" href="https://www.google.com/"><b>G</b>Google</a>
-    <a class="tile" href="https://www.bilibili.com/"><b>📺</b>哔哩哔哩</a>
-    <a class="tile" href="https://github.com/"><b>⌥</b>GitHub</a>
-    <a class="tile" href="https://www.bing.com/"><b>🔎</b>Bing</a>
-    <a class="tile" href="https://duckduckgo.com/"><b>🦆</b>DuckDuckGo</a>
-    <a class="tile" href="https://zh.wikipedia.org/"><b>W</b>维基百科</a>
-    <a class="tile" href="https://addons.mozilla.org/zh-CN/android/"><b>🧩</b>Firefox 附加组件</a>
+    <a class="tile" href="https://www.bilibili.com/"><b style="background:#fb7299">哔</b>哔哩哔哩</a>
+    <a class="tile" href="https://v.qq.com/"><b style="background:#ff6022">腾</b>腾讯视频</a>
+    <a class="tile" href="https://www.iqiyi.com/"><b style="background:#00be06">奇</b>爱奇艺</a>
+    <a class="tile" href="https://www.youku.com/"><b style="background:#1f8fff">优</b>优酷</a>
+    <a class="tile" href="https://www.mgtv.com/"><b style="background:#ff5f00">芒</b>芒果TV</a>
+    <a class="tile" href="https://www.douyin.com/"><b style="background:#161823;border:2px solid #3a4468">抖</b>抖音</a>
+    <a class="tile" href="https://www.baidu.com/"><b style="background:#2932e1">百</b>百度</a>
+    <a class="tile" href="https://www.zhihu.com/"><b style="background:#056de8">知</b>知乎</a>
   </div>
-  <div class="foot">Jman浏览器 1.2.3 · 为 PICO 空间窗口优化</div>
+  <div class="foot">Jman浏览器 1.2.4 · 为 PICO 空间窗口优化</div>
   <div style="position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#7f92bd;font-size:13px;pointer-events:none;">
     视频手势：捏合左右滑动快进/后退 · 捏合上下滑动调音量 · 双击视频捏合/悬浮按钮切换全屏
   </div>

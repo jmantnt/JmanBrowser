@@ -57,7 +57,7 @@ class ExtensionUpdateManager private constructor(private val context: Context) {
     val bundled: List<Bundled> = listOf(
         Bundled("uBlock0@raymondhill.net", "uBlock Origin", "ublock0", assetVersion("ublock0"), Kind.AMO, "ublock-origin"),
         Bundled("{5efceaa7-f3a2-4e59-a54b-85319448e305}", "沉浸式翻译", "immersive-translate", assetVersion("immersive-translate"), Kind.AMO, "immersive-translate"),
-        Bundled("youtube-scroll@jmbrowser.example", "YouTube 菜单滚动", "youtube-scroll", assetVersion("youtube-scroll"), Kind.SELF_BUILT, null),
+        Bundled("youtube-scroll@jmbrowser.example", "播放器菜单滚动", "youtube-scroll", assetVersion("youtube-scroll"), Kind.SELF_BUILT, null),
         Bundled("video-gestures@jmbrowser.example", "视频手势桥接", "video-gestures", assetVersion("video-gestures"), Kind.SELF_BUILT, null),
     )
 
